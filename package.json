@@ -4,9 +4,34 @@
   "description": "A NodeJS REST API poc",
   "main": "app.js",
   "scripts": {
-    "test": "jest",
     "start": "nodemon app.js",
-    "start-dev": "nodemon app.js"
+    "start-dev": "nodemon app.js",
+    "test": "jest --runInBand --forceExit",
+    "test:watch": "jest --watch --runInBand",
+    "test:coverage": "jest --coverage --runInBand --forceExit",
+    "lint": "eslint . --ext .js",
+    "lint:fix": "eslint . --ext .js --fix",
+    "format": "prettier --write '**/*.{js,json,md}' --ignore-path .gitignore",
+    "format:check": "prettier --check '**/*.{js,json,md}' --ignore-path .gitignore"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "cacheDirectory": ".jest-cache",
+    "testMatch": [
+      "**/*.test.js",
+      "**/tests/**/*.js"
+    ],
+    "testPathIgnorePatterns": [
+      "/node_modules/",
+      "/client/"
+    ],
+    "collectCoverageFrom": [
+      "app.js",
+      "routes/**/*.js",
+      "models/**/*.js",
+      "store/**/*.js"
+    ],
+    "coverageDirectory": "coverage"
   },
   "author": "Jonathan Spruance",
   "license": "ISC",
@@ -17,9 +42,11 @@
     "yup": "^0.26.10"
   },
   "devDependencies": {
+    "eslint": "^8.57.0",
     "jest": "^24.7.1",
     "moxios": "^0.4.0",
     "nodemon": "^1.18.11",
+    "prettier": "^3.2.5",
     "supertest": "^4.0.0"
   }
 }
