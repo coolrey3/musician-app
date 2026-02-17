@@ -1,22 +1,21 @@
 const request = require('supertest');
 const store = require('../store/datastore');
 const initialStoreData = require('../store/data');
-const musicianRoutes = require('./musician');
 const Musician = require('../models/musician');
+
+let musician;
+let server;
 
 beforeAll(done => {
   // initialize store
   musician = new Musician(store);
   musician.initStore(initialStoreData);
+  server = require('../app');
   done();
 });
 
-beforeEach(() => {
-  server = require('../app');
-});
-
-afterEach(() => {
-  server.close();
+afterAll(done => {
+  server.close(done);
 });
 
 describe('Test suite for Musician store REST API', () => {
@@ -37,19 +36,16 @@ describe('Test suite for Musician store REST API', () => {
   });
 
   test('It should fetch a musician via the GET method - error case', async () => {
-    try {
-      const res = await request(server).get('/musician/xxx');
-    }catch(err) {
-      expect(err).not.toBeNull();
-      expect(err.toString()).toEqual('Error: Bad Request');
-    }
+    const res = await request(server).get('/musician/xxx');
+    expect(res.status).toEqual(400);
+    expect(res.body).toHaveProperty('errorMessage');
   });
 
   test('It should add a new musician via the PUT method - success case', async () => {
     const newMusician = {
-      firstName: "Bo",
-      lastName: "Hansson",
-      genre: "ROCK"
+      firstName: 'Bo',
+      lastName: 'Hansson',
+      genre: 'ROCK',
     };
     const res = await request(server).put('/musician/bo').send(newMusician);
     const responseBody = JSON.parse(res.text);
@@ -60,31 +56,28 @@ describe('Test suite for Musician store REST API', () => {
   });
 
   test('It should modify an existing musician via the PUT method - success case', async () => {
-    const musician = {
-      firstName: "BB",
-      lastName: "King",
-      genre: "ROCK"
+    // 'bo' was added in the previous test and firstName matches path id
+    const updatedMusician = {
+      firstName: 'Bo',
+      lastName: 'Diddley',
+      genre: 'ROCK',
     };
-    const res = await request(server).put('/musician/king').send(musician);
+    const res = await request(server).put('/musician/bo').send(updatedMusician);
     const responseBody = JSON.parse(res.text);
     expect(res.status).toEqual(200);
     expect(responseBody).not.toBeNull();
     expect(responseBody).toHaveProperty('id');
-    expect(responseBody.id).toEqual('king');
+    expect(responseBody.id).toEqual('bo');
   });
 
   test('It should add a new musician via the PUT method - error case (fails body validation)', async () => {
     const newMusician = {
       firstName: [],
-      lastName: "Hansson",
-      genre: "ROCK"
+      lastName: 'Hansson',
+      genre: 'ROCK',
     };
-    try {
-      const res = await request(server).put('/musician/bo').send(newMusician);
-    }catch(err) {
-      expect(err).not.toBeNull();
-    }
+    const res = await request(server).put('/musician/bo').send(newMusician);
+    expect(res.status).toEqual(400);
   });
 
 });
-

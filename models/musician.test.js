@@ -2,6 +2,8 @@ const store = require('../store/datastore');
 const initialStoreData = require('../store/data');
 const Musician = require('./musician');
 
+let musician;
+
 beforeAll(done => {
   // initialize store
   musician = new Musician(store);
@@ -17,12 +19,12 @@ describe('Test suite for Musician model', () => {
   });
 
   test('Vertfy model get success case', () => {
-    musician.getMusician('ella', (err, musician) => {
+    musician.getMusician('cobain', (err, result) => {
       expect(err).toBeNull();
-      expect(musician).not.toBeNull();
-      expect(musician).toHaveProperty('firstName');
-      expect(musician).toHaveProperty('lastName');
-      expect(musician).toHaveProperty('genre');
+      expect(result).not.toBeNull();
+      expect(result).toHaveProperty('firstName');
+      expect(result).toHaveProperty('lastName');
+      expect(result).toHaveProperty('genre');
     });
   });
 
@@ -36,11 +38,11 @@ describe('Test suite for Musician model', () => {
 
   test('Vertfy model put success case - NEW', () => {
     const newMusician = {
-      firstName: "Ash",
-      lastName: "Bowie",
-      genre: "ROCK"
+      firstName: 'Ash',
+      lastName: 'Bowie',
+      genre: 'ROCK',
     };
-    musician.putMusician("ash", newMusician, (err, id) => {
+    musician.putMusician('ash', newMusician, (err, id) => {
       expect(err).toBeNull();
       expect(id).not.toBeNull();
     });
@@ -50,9 +52,9 @@ describe('Test suite for Musician model', () => {
     const existingMusician = {
       firstName: 'Paul',
       lastName: 'McCartney',
-      genre: 'POP'
+      genre: 'POP',
     };
-    musician.putMusician("paul", existingMusician, (err, id) => {
+    musician.putMusician('paul', existingMusician, (err, id) => {
       expect(err).toBeNull();
       expect(id).not.toBeNull();
     });
@@ -62,24 +64,24 @@ describe('Test suite for Musician model', () => {
     const existingMusician = {
       firstName: 'Sir Paul',
       lastName: 'McCartney',
-      genre: 'ROCK'
+      genre: 'ROCK',
     };
-    musician.putMusician("paul", existingMusician, (err, id) => {
+    musician.putMusician('paul', existingMusician, (err, id) => {
       expect(err).not.toBeNull();
-      expect(err).toBe("Musician id in request path and body do not match.");
+      expect(err).toBe('Musician id in request path and body do not match.');
       expect(id).toBeUndefined();
     });
   });
 
   test('Vertfy model put error case', () => {
     const newMusician = {
-      firstName: "Ashley",
-      lastName: "Bowie",
-      genre: "ROCK"
+      firstName: 'Ashley',
+      lastName: 'Bowie',
+      genre: 'ROCK',
     };
-    musician.putMusician("ash", newMusician, (err, id) => {
+    musician.putMusician('ash', newMusician, (err, id) => {
       expect(err).not.toBeNull();
-      expect(err).toBe("Musician id in request path and body do not match.");
+      expect(err).toBe('Musician id in request path and body do not match.');
       expect(id).toBeUndefined();
     });
   });
