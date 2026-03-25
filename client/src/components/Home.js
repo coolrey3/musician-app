@@ -8,5 +8,5 @@ export default function Home() {
       <Hero />
       <MusiciansAdmin />
     </Fragment>
-  )
+  );
 }
