@@ -1,8 +1,10 @@
 const request = require('supertest');
 const store = require('../store/datastore');
 const initialStoreData = require('../store/data');
-const musicianRoutes = require('./musician');
 const Musician = require('../models/musician');
+
+let musician;
+let server;
 
 beforeAll(done => {
   // initialize store
@@ -20,7 +22,6 @@ afterEach(() => {
 });
 
 describe('Test suite for Musician store REST API', () => {
-
   test('Verify that store is initialized', () => {
     expect(musician).not.toBeNull();
     expect(musician).toBeInstanceOf(Musician);
@@ -38,8 +39,8 @@ describe('Test suite for Musician store REST API', () => {
 
   test('It should fetch a musician via the GET method - error case', async () => {
     try {
-      const res = await request(server).get('/musician/xxx');
-    }catch(err) {
+      await request(server).get('/musician/xxx');
+    } catch (err) {
       expect(err).not.toBeNull();
       expect(err.toString()).toEqual('Error: Bad Request');
     }
@@ -47,9 +48,9 @@ describe('Test suite for Musician store REST API', () => {
 
   test('It should add a new musician via the PUT method - success case', async () => {
     const newMusician = {
-      firstName: "Bo",
-      lastName: "Hansson",
-      genre: "ROCK"
+      firstName: 'Bo',
+      lastName: 'Hansson',
+      genre: 'ROCK',
     };
     const res = await request(server).put('/musician/bo').send(newMusician);
     const responseBody = JSON.parse(res.text);
@@ -60,12 +61,12 @@ describe('Test suite for Musician store REST API', () => {
   });
 
   test('It should modify an existing musician via the PUT method - success case', async () => {
-    const musician = {
-      firstName: "BB",
-      lastName: "King",
-      genre: "ROCK"
+    const existingMusician = {
+      firstName: 'BB',
+      lastName: 'King',
+      genre: 'ROCK',
     };
-    const res = await request(server).put('/musician/king').send(musician);
+    const res = await request(server).put('/musician/king').send(existingMusician);
     const responseBody = JSON.parse(res.text);
     expect(res.status).toEqual(200);
     expect(responseBody).not.toBeNull();
@@ -76,15 +77,13 @@ describe('Test suite for Musician store REST API', () => {
   test('It should add a new musician via the PUT method - error case (fails body validation)', async () => {
     const newMusician = {
       firstName: [],
-      lastName: "Hansson",
-      genre: "ROCK"
+      lastName: 'Hansson',
+      genre: 'ROCK',
     };
     try {
-      const res = await request(server).put('/musician/bo').send(newMusician);
-    }catch(err) {
+      await request(server).put('/musician/bo').send(newMusician);
+    } catch (err) {
       expect(err).not.toBeNull();
     }
   });
-
 });
-
