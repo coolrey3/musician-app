@@ -47,9 +47,9 @@ describe('Test suite for Musician store REST API', () => {
 
   test('It should add a new musician via the PUT method - success case', async () => {
     const newMusician = {
-      firstName: "Bo",
-      lastName: "Hansson",
-      genre: "ROCK"
+      firstName: 'Bo',
+      lastName: 'Hansson',
+      genre: 'ROCK',
     };
     const res = await request(server).put('/musician/bo').send(newMusician);
     const responseBody = JSON.parse(res.text);
@@ -61,9 +61,9 @@ describe('Test suite for Musician store REST API', () => {
 
   test('It should modify an existing musician via the PUT method - success case', async () => {
     const musician = {
-      firstName: "BB",
-      lastName: "King",
-      genre: "ROCK"
+      firstName: 'BB',
+      lastName: 'King',
+      genre: 'ROCK',
     };
     const res = await request(server).put('/musician/king').send(musician);
     const responseBody = JSON.parse(res.text);
@@ -76,8 +76,8 @@ describe('Test suite for Musician store REST API', () => {
   test('It should add a new musician via the PUT method - error case (fails body validation)', async () => {
     const newMusician = {
       firstName: [],
-      lastName: "Hansson",
-      genre: "ROCK"
+      lastName: 'Hansson',
+      genre: 'ROCK',
     };
     try {
       const res = await request(server).put('/musician/bo').send(newMusician);
@@ -87,4 +87,3 @@ describe('Test suite for Musician store REST API', () => {
   });
 
 });
-

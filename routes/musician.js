@@ -6,7 +6,7 @@ const schema = require('../store/schema');
 
 // healthcheck
 router.get('/health', (req, res) => {
-  res.status('200').send("Status: ok!");
+  res.status('200').send('Status: ok!');
 });
 
 // retrieve all musicians from data store
@@ -41,7 +41,7 @@ router.put('/:id', jsonParser, async (req, res) => {
         if (err) {
           res.status('400').send({errorMessage: err});
         }
-        res.status('200').send({id: id});
+        res.status('200').send({id});
       });
     } else {
       res.status('400').send({errorMessage: 'Invalid request body'});

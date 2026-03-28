@@ -1,4 +1,4 @@
-import React from 'react'
+import React from 'react';
 
 export default function HomeContent() {
   return (
@@ -49,5 +49,5 @@ export default function HomeContent() {
             </div>
         </div>
     </section>
-  )
+  );
 }
