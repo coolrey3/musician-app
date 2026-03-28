@@ -4,9 +4,51 @@
   "description": "A NodeJS REST API poc",
   "main": "app.js",
   "scripts": {
-    "test": "jest",
     "start": "nodemon app.js",
-    "start-dev": "nodemon app.js"
+    "start-dev": "nodemon app.js",
+    "test": "jest --runInBand --forceExit",
+    "test:watch": "jest --watch --runInBand",
+    "test:coverage": "jest --coverage --runInBand --forceExit",
+    "lint": "eslint . --ext .js,.jsx",
+    "lint:fix": "eslint . --ext .js,.jsx --fix",
+    "lint:client": "cd client && npm run lint",
+    "type-check": "tsc --noEmit",
+    "type-check:watch": "tsc --noEmit --watch",
+    "validate": "npm run lint && npm run type-check && npm test",
+    "precommit": "npm run validate"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "cacheDirectory": ".jest-cache",
+    "testMatch": [
+      "**/*.test.js",
+      "**/tests/**/*.js"
+    ],
+    "testPathIgnorePatterns": [
+      "/node_modules/",
+      "/client/"
+    ],
+    "collectCoverageFrom": [
+      "app.js",
+      "routes/**/*.js",
+      "models/**/*.js",
+      "store/**/*.js"
+    ],
+    "coverageDirectory": "coverage",
+    "coverageReporters": [
+      "text",
+      "lcov",
+      "html",
+      "json"
+    ],
+    "coverageThreshold": {
+      "global": {
+        "branches": 60,
+        "functions": 70,
+        "lines": 70,
+        "statements": 70
+      }
+    }
   },
   "author": "Jonathan Spruance",
   "license": "ISC",
@@ -17,9 +59,16 @@
     "yup": "^0.26.10"
   },
   "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^25.5.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.0.1",
     "jest": "^24.7.1",
     "moxios": "^0.4.0",
     "nodemon": "^1.18.11",
-    "supertest": "^4.0.0"
+    "supertest": "^4.0.0",
+    "typescript": "^6.0.2"
   }
 }

@@ -4,7 +4,7 @@ class Musician {
   constructor(store) {
     this.store = store;
   }
-  
+
   // hydrate store with initial data
   initStore(data) {
     const newStore = Object.assign(this.store, data);
@@ -15,7 +15,7 @@ class Musician {
   getStore() {
     return this.store;
   }
-  
+
   printStore() {
     console.log(this.store);
   };
@@ -41,7 +41,7 @@ class Musician {
   // modify existing musician or add a new one to storage
   putMusician(id, musician, callback) {
     if (id !== musician.firstName.toLowerCase()) {
-      return callback("Musician id in request path and body do not match.");
+      return callback('Musician id in request path and body do not match.');
     }
     const newStore = Object.assign({}, this.store);
     if(this.isMusicianInStore(id)) {
@@ -60,7 +60,7 @@ class Musician {
     this.store = newStore;
     return callback(null, id);
   }
-  
+
 }
 
 module.exports = Musician;
