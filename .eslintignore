@@ -1,0 +1,10 @@
+node_modules
+client/
+public/
+coverage/
+.jest-cache/
+build/
+dist/
+**/*.min.js
+**/*bundle*.js
+*.config.js
