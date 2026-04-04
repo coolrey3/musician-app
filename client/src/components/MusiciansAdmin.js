@@ -1,30 +1,29 @@
 import React, { Component, Fragment } from 'react';
 import Musician from './Musician';
-import axios from "axios";
+import axios from 'axios';
 
 export default class MusiciansAdmin extends Component {
-
   state = {
-    newmusician: { 
-      firstName: "",
-      lastName: "",
-      genre: ""
+    newmusician: {
+      firstName: '',
+      lastName: '',
+      genre: '',
     },
-    musicians: []
-  }
+    musicians: [],
+  };
 
-  outputHTML = "";
+  outputHTML = '';
 
-  handleAddMusician = async(id, event) => {
+  handleAddMusician = async (id, event) => {
     event.preventDefault();
     try {
       await axios.put(`/musician/${id}`, this.state.newmusician);
       this.setState({ musicians: [...this.state.musicians, this.state.newmusician] });
-      this.setState({ newmusician: { "firstName": "", "lastName": "", "genre": "" }});
-    }catch(err) {
+      this.setState({ newmusician: { firstName: '', lastName: '', genre: '' } });
+    } catch (err) {
       console.log(err);
     }
-  }
+  };
 
   handleUpdateMusician = (id, name) => {
     // add call to AWS API Gateway update musician endpoint here
@@ -32,40 +31,45 @@ export default class MusiciansAdmin extends Component {
     const updatedMusicians = [...this.state.musicians].filter(musician => musician.id !== id);
     musicianToUpdate.musicianname = name;
     updatedMusicians.push(musicianToUpdate);
-    this.setState({musicians: updatedMusicians});
-  }
+    this.setState({ musicians: updatedMusicians });
+  };
 
-  handleDeleteMusician = async(id, event) => {
+  handleDeleteMusician = async (id, event) => {
     // using firstName as the id in musicians state
     event.preventDefault();
     try {
       await axios.delete(`/musician/${id}`);
-      const updatedMusicians = await [...this.state.musicians].filter(musician => musician.firstName.toLowerCase() !== id);
-      this.setState({musicians: updatedMusicians});
-    }catch(err) {
+      const updatedMusicians = await [...this.state.musicians].filter(
+        musician => musician.firstName.toLowerCase() !== id
+      );
+      this.setState({ musicians: updatedMusicians });
+    } catch (err) {
       console.log(err);
     }
-  }
+  };
 
-  fetchMusicians = async() => {
-    try{
+  fetchMusicians = async () => {
+    try {
       const res = await axios.get('/musician/all');
-      const allMusicians = Object.keys(res.data).map((key) => {
+      const allMusicians = Object.keys(res.data).map(key => {
         return res.data[key];
       });
       this.setState({ musicians: [...allMusicians] });
-    }catch(err) {
+    } catch (err) {
       console.log(err);
     }
-  }
+  };
 
-  onAddMusicianFirstNameChange = event => this.setState({ newmusician: { ...this.state.newmusician, "firstName": event.target.value } });
-  onAddMusicianLastNameChange = event => this.setState({ newmusician: { ...this.state.newmusician, "lastName": event.target.value } });
-  onAddMusicianGenreChange = event => this.setState({ newmusician: { ...this.state.newmusician, "genre": event.target.value } });
+  onAddMusicianFirstNameChange = event =>
+    this.setState({ newmusician: { ...this.state.newmusician, firstName: event.target.value } });
+  onAddMusicianLastNameChange = event =>
+    this.setState({ newmusician: { ...this.state.newmusician, lastName: event.target.value } });
+  onAddMusicianGenreChange = event =>
+    this.setState({ newmusician: { ...this.state.newmusician, genre: event.target.value } });
 
   componentDidMount = () => {
     this.fetchMusicians();
-  }
+  };
 
   render() {
     return (
@@ -76,12 +80,16 @@ export default class MusiciansAdmin extends Component {
             <br />
             <div className="columns">
               <div className="column is-one-third">
-                <form onSubmit={event => this.handleAddMusician(this.state.newmusician.firstName.toLowerCase(), event)}>
+                <form
+                  onSubmit={event =>
+                    this.handleAddMusician(this.state.newmusician.firstName.toLowerCase(), event)
+                  }
+                >
                   <div className="field">
                     <div className="control">
-                      <input 
+                      <input
                         className="input is-medium"
-                        type="text" 
+                        type="text"
                         placeholder="Enter first name"
                         value={this.state.newmusician.firstName}
                         onChange={this.onAddMusicianFirstNameChange}
@@ -90,9 +98,9 @@ export default class MusiciansAdmin extends Component {
                   </div>
                   <div className="field">
                     <div className="control">
-                      <input 
+                      <input
                         className="input is-medium"
-                        type="text" 
+                        type="text"
                         placeholder="Enter last name"
                         value={this.state.newmusician.lastName}
                         onChange={this.onAddMusicianLastNameChange}
@@ -101,9 +109,9 @@ export default class MusiciansAdmin extends Component {
                   </div>
                   <div className="field">
                     <div className="control">
-                      <input 
+                      <input
                         className="input is-medium"
-                        type="text" 
+                        type="text"
                         placeholder="Enter genre"
                         value={this.state.newmusician.genre}
                         onChange={this.onAddMusicianGenreChange}
@@ -120,25 +128,24 @@ export default class MusiciansAdmin extends Component {
                 </form>
               </div>
               <div className="column is-two-thirds">
-                {
-                  this.state.musicians.map((musician, index) =>
-                    <Musician
-                        isAdmin={true}
-                        handleUpdateMusician={this.handleUpdateMusician}
-                        handleDeleteMusician={this.handleDeleteMusician}
-                        firstname={musician.firstName}
-                        lastname={musician.lastName}
-                        genre={musician.genre}
-                        key={musician.lastName.toLowerCase()}
-                        id={musician.firstName.toLowerCase()}
-                        index={index}
-                      />
-                  )}
+                {this.state.musicians.map((musician, index) => (
+                  <Musician
+                    isAdmin={true}
+                    handleUpdateMusician={this.handleUpdateMusician}
+                    handleDeleteMusician={this.handleDeleteMusician}
+                    firstname={musician.firstName}
+                    lastname={musician.lastName}
+                    genre={musician.genre}
+                    key={musician.lastName.toLowerCase()}
+                    id={musician.firstName.toLowerCase()}
+                    index={index}
+                  />
+                ))}
               </div>
             </div>
           </div>
         </section>
       </Fragment>
-    )
+    );
   }
 }

@@ -4,9 +4,52 @@
   "description": "A NodeJS REST API poc",
   "main": "app.js",
   "scripts": {
-    "test": "jest",
     "start": "nodemon app.js",
-    "start-dev": "nodemon app.js"
+    "start-dev": "nodemon app.js",
+    "test": "jest --runInBand --forceExit",
+    "test:watch": "jest --watch --runInBand",
+    "test:coverage": "jest --coverage --runInBand --forceExit",
+    "lint": "eslint app.js models/ routes/ store/ --ext .js",
+    "lint:fix": "eslint app.js models/ routes/ store/ --ext .js --fix",
+    "format": "prettier --write \"**/*.{js,json,md}\"",
+    "format:check": "prettier --check \"**/*.{js,json,md}\"",
+    "type-check": "tsc --noEmit",
+    "type-check:watch": "tsc --noEmit --watch",
+    "validate": "npm run lint && npm run format:check && npm run type-check && npm test",
+    "precommit": "npm run validate"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "cacheDirectory": ".jest-cache",
+    "testMatch": [
+      "**/*.test.js",
+      "**/tests/**/*.js"
+    ],
+    "testPathIgnorePatterns": [
+      "/node_modules/",
+      "/client/"
+    ],
+    "collectCoverageFrom": [
+      "app.js",
+      "routes/**/*.js",
+      "models/**/*.js",
+      "store/**/*.js"
+    ],
+    "coverageDirectory": "coverage",
+    "coverageReporters": [
+      "text",
+      "lcov",
+      "html",
+      "json"
+    ],
+    "coverageThreshold": {
+      "global": {
+        "branches": 50,
+        "functions": 60,
+        "lines": 60,
+        "statements": 60
+      }
+    }
   },
   "author": "Jonathan Spruance",
   "license": "ISC",
@@ -17,9 +60,17 @@
     "yup": "^0.26.10"
   },
   "devDependencies": {
-    "jest": "^24.7.1",
+    "@eslint/js": "^9.16.0",
+    "@types/express": "^5.0.0",
+    "@types/jest": "^29.5.14",
+    "@types/node": "^22.10.2",
+    "eslint": "^9.16.0",
+    "globals": "^15.13.0",
+    "jest": "^29.7.0",
     "moxios": "^0.4.0",
-    "nodemon": "^1.18.11",
-    "supertest": "^4.0.0"
+    "nodemon": "^3.1.9",
+    "prettier": "^3.4.2",
+    "supertest": "^7.0.0",
+    "typescript": "^5.7.2"
   }
 }
